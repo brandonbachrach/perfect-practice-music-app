@@ -1,25 +1,23 @@
+import { useContext } from 'react';
+
 import BeatIndicatorCell from './BeatIndicatorCell';
-interface Props {
-  tempo: string;
-  timeSignature: string;
-}
+import { MetronomeContext } from '../../context/MetronomeContext';
 
-const cellStyle = {
-  width: '40px',
-  height: '50px',
-  border: '2px solid white',
-  display: 'inline-block',
-  margin: '50px 10px',
-  backgroundColor: '#afa',
-  listStyle: 'none',
-};
+import './BeatIndicator.scss';
 
-const BeatIndicator = (props: Props) => {
-  const { tempo, timeSignature } = props;
-  const cells = Array(Number(timeSignature)).fill(<BeatIndicatorCell />);
+const BeatIndicator = () => {
+  const { timeSigNumerator, currentBeatIdx } = useContext(MetronomeContext);
+  const cells = Array(Number(timeSigNumerator)).fill(0).map((_, i) => (
+    <BeatIndicatorCell
+      key={i}
+      currentBeatIdx={currentBeatIdx}
+      cellIndex={i}
+    />
+  ));
+
   return (
     <div id="beat_indicator_container">
-        {cells.map((e, i) => <li style={cellStyle} key={i}>{e}</li>)}
+      {cells}
     </div>
   )
 }

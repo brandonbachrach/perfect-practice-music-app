@@ -1,37 +1,42 @@
-import { useState, useEffect, ChangeEvent } from 'react'
+import { ChangeEvent, useContext, useState } from 'react'
 
-interface Props {
-  tempo: string;
-  handleChangeTempo: (newTempo: string) => void;
-}
+import { MetronomeContext } from '../../context/MetronomeContext';
 
-const inputStyle = {
-  background: 'transparent',
-  color: '#fff',
-  fontSize: '24px',
-  fontWeight: 'bold',
-  border: 'none',
-  maxWidth: '100px',
-  textAlign: 'center' as const,
-}
+import './TempoControl.scss';
 
-const TempoControl = (props: Props) => {
-  const { tempo, handleChangeTempo } = props;
-  const [newTempo, setNewTempo] = useState(tempo);
+const TempoControl = () => {
+  const { bpm, setBpm } = useContext(MetronomeContext);
+  const [tempBpm, setTempBpm] = useState(bpm);
 
-  const handleChange = (e: ChangeEvent) => {
-    const { value } = e.target as HTMLInputElement;
-    setNewTempo(value);
+  const minBpm = 1;
+  const maxBpm = 300;
+
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const { value } = e.target;
+    setBpm(Number(value));
+    setTempBpm(Number(value));
   }
-  
-  useEffect(() => {
-    handleChangeTempo(newTempo);
-  }, [handleChangeTempo, newTempo]);
+
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const { value } = e.target;
+    if (!value.match(/^\d*$/)) return;
+    setTempBpm(Number(value));
+  }
+
+  const handleOnBlur = (e: ChangeEvent<HTMLInputElement>) => {
+    const { value } = e.target;
+    if (Number(value) < minBpm || Number(value) > maxBpm) {
+      setTempBpm(bpm);
+      return;
+    }
+    handleChange(e);
+  }
 
   return (
     <>
-      <div> 
-        <input type="number" value={tempo} onChange={handleChange} min="1" max="240" style={inputStyle} />
+      <div className="tempo-control"> 
+        <input type="range" value={bpm} onChange={handleChange} min={minBpm} max={maxBpm} className="tempo-control__input__bpm--slider" />
+        <input type="text" value={tempBpm} onChange={handleInputChange} onBlur={handleOnBlur} className="tempo-control__input__bpm--number" />
         BPM
       </div>
     </>

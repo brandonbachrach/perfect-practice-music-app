@@ -1,0 +1,12 @@
+#mode_randomizer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    select {
+      font-size: 60px;
+      text-align: center;
+      color: #fff;
+      background-color: transparent;
+    }
+}

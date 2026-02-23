@@ -1,7 +1,7 @@
 ## Getting Started
-### `nvm use`
-### `npm i`
-### `npm start`
+`nvm use`
+`npm i`
+`npm start`
 
 ## To Do
 ### Metronome
