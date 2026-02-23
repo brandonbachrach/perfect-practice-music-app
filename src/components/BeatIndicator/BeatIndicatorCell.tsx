@@ -1,7 +1,12 @@
+type Props = {
+  currentBeatIdx: number;
+  cellIndex: number;
+}
 
-const BeatIndicatorCell = () => {
+const BeatIndicatorCell = (props: Props) => {
+  const isActive = props.currentBeatIdx === props.cellIndex;
   return (
-    <span className="beat-indicator-cell"></span>
+    <li className={`beat-indicator-cell ${isActive ? 'active' : ''}`}></li>
   )
 }
 

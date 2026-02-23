@@ -1,39 +1,61 @@
-import { useState, useEffect, ChangeEvent } from 'react'
+import { ChangeEvent, useContext, useCallback } from 'react'
+import { MetronomeContext } from '../../context/MetronomeContext';
 
-interface Props {
-  timeSignature: string;
-  handleChangeTimeSignature: (newTimeSignature: string) => void;
-}
+import './TimeSignatureControl.scss';
 
-const inputStyle = {
-  background: 'transparent',
-  color: '#fff',
-  fontSize: '24px',
-  fontWeight: 'bold',
-  border: 'none',
-  maxWidth: '100px',
-  textAlign: 'center' as const,
-}
+const TimeSignatureControl = () => {
+  const {
+    timeSigNumerator,
+    setTimeSigNumerator,
+    timeSigDenominator,
+    setTimeSigDenominator,
+  } = useContext(MetronomeContext);
 
-const TimeSignatureControl = (props: Props) => {
-  const { timeSignature, handleChangeTimeSignature } = props;
-  const [newTimeSignature, setNewTimeSignature] = useState(timeSignature);
+  const handleSetTimeSigNumerator = useCallback((newTimeSignature: string) => {
+    setTimeSigNumerator(Number(newTimeSignature));
+  }, [setTimeSigNumerator]);
 
-  const handleChange = (e: ChangeEvent) => {
+  const handleSetTimeSigDenominator = useCallback((newTimeSignature: string) => {
+    setTimeSigDenominator(Number(newTimeSignature));
+  }, [setTimeSigDenominator]);
+
+  const handleChangeNumerator = (e: ChangeEvent) => {
     const { value } = e.target as HTMLInputElement;
     if (Number(value) < 1 || Number(value) > 16) return;
-    setNewTimeSignature(value);
+    handleSetTimeSigNumerator(value);
   }
-  
-  useEffect(() => {
-    handleChangeTimeSignature(newTimeSignature);
-  }, [handleChangeTimeSignature, newTimeSignature]);
+
+  const handleChangeDenominator = (e: ChangeEvent) => {
+    const { value } = e.target as HTMLInputElement;
+    if (
+      (Number(value) < 2 || Number(value) > 16)
+      && Number(value) % 2 !== 0
+    ) return;
+    handleSetTimeSigDenominator(value);
+  }
 
   return (
     <>
-      <div> 
-        <input type="number" value={timeSignature} onChange={handleChange} style={inputStyle} />
-        / 4
+      <div className="time-signature"> 
+        <input 
+          className="time-signature__numerator"
+          type="number"
+          value={timeSigNumerator}
+          onChange={handleChangeNumerator}
+          step="1"
+          min="1"
+          max="16"
+        />
+        <span>/</span>
+        <input
+          className="time-signature__denominator"
+          type="number"
+          value={timeSigDenominator}
+          onChange={handleChangeDenominator}
+          step="2"
+          min="2"
+          max="16"
+        />
       </div>
     </>
   )

@@ -1,0 +1,31 @@
+.tempo-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+
+  &__input__bpm--slider {
+    background: transparent;
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+    border: none;
+    max-width: 100px;
+    text-align: center;
+  }
+
+  &__input__bpm--number {
+    background: transparent;
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+    border: none;
+    max-width: 100px;
+    text-align: center;
+
+    &:focus {
+      outline: none;
+    }
+  }
+}
